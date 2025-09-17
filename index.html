@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Lista de Productos</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    h1 { text-align: center; }
+    #productos { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; }
+    .card {
+      width: 200px;
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+      border-radius: 8px;
+      box-shadow: 1px 1px 4px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <h1>Productos desde la API</h1>
+  <div id="productos">Cargando productos...</div>
+
+  <script>
+    fetch('https://fakestoreapi.com/products')
+      .then(response => response.json())
+      .then(data => {
+        const contenedor = document.getElementById('productos');
+        contenedor.innerHTML = "";
+        data.slice(0, 6).forEach(producto => {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.innerHTML = `
+            <h3>${producto.title}</h3>
+            <p><strong>$${producto.price}</strong></p>
+            <img src="${producto.image}" alt="${producto.title}" width="120">
+          `;
+          contenedor.appendChild(card);
+        });
+      })
+      .catch(error => {
+        document.getElementById('productos').innerHTML =
+          "<p style='color:red'>Error al cargar los productos.</p>";
+        console.error("Error:", error);
+      });
+  </script>
+</body>
+</html>
